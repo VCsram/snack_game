@@ -1,5 +1,12 @@
 # 贪吃蛇小游戏
 
+# 🐍 贪吃蛇游戏: Neon Blitz
+
+[![GitCode 项目地址](https://img.shields.io/badge/GitCode-项目主页-1e80ff?logo=git)](https://gitcode.com/VCVC_VC/snake-game)
+[![Python 版本](https://img.shields.io/badge/Python-3.7+-blue?logo=python)](https://www.python.org/)
+[![Flask 框架](https://img.shields.io/badge/Flask-后端-000000?logo=flask)](https://flask.palletsprojects.com/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-游戏逻辑-F7DF1E?logo=javascript)](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)
+
 ## 项目介绍
 
 这是一个经典的贪吃蛇小游戏，采用前后端分离架构。前端使用原生 HTML/CSS/JavaScript 实现游戏画面与交互，后端使用 Python Flask 提供静态文件服务和分数排行榜 API。
