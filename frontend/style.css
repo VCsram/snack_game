@@ -1,0 +1,505 @@
+/* 全局样式重置 */
+* {
+    /* 清除外边距 */
+    margin: 0;
+    /* 清除内边距 */
+    padding: 0;
+    /* border-box 盒模型 */
+    box-sizing: border-box;
+}
+
+/* 页面主体 - 赛博朋克深色背景 */
+body {
+    /* 字体族 */
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    /* 深蓝紫渐变背景 */
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 40%, #0a1a2e 100%);
+    /* 文字颜色 */
+    color: #a8e6a3;
+    /* 最小高度占满视口 */
+    min-height: 100vh;
+    /* 纵向居中布局 */
+    display: flex;
+    /* 垂直排列 */
+    flex-direction: column;
+    /* 水平居中 */
+    align-items: center;
+    /* 垂直居中 */
+    justify-content: center;
+    /* 隐藏横向溢出 */
+    overflow-x: hidden;
+    /* 相对定位供星空层使用 */
+    position: relative;
+}
+
+/* 动态星空背景层 */
+.stars {
+    /* 固定定位覆盖全屏 */
+    position: fixed;
+    /* 置顶 */
+    top: 0;
+    /* 左对齐 */
+    left: 0;
+    /* 全宽 */
+    width: 100%;
+    /* 全高 */
+    height: 100%;
+    /* 置于内容下层 */
+    z-index: 0;
+    /* 星点背景图案 */
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 30% 60%, rgba(0,229,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,110,199,0.5), transparent),
+        radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 90% 80%, rgba(102,255,102,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 20% 90%, rgba(255,234,0,0.4), transparent),
+        radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.5), transparent);
+    /* 背景尺寸 */
+    background-size: 400px 400px;
+    /* 星空漂移动画 */
+    animation: stars-drift 60s linear infinite;
+    /* 不阻挡鼠标事件 */
+    pointer-events: none;
+}
+
+/* 星空漂移动画关键帧 */
+@keyframes stars-drift {
+    /* 起始位置 */
+    from { background-position: 0 0; }
+    /* 结束位置 */
+    to { background-position: 400px 400px; }
+}
+
+/* 主容器 */
+.container {
+    /* 文字居中 */
+    text-align: center;
+    /* 内边距 */
+    padding: 20px;
+    /* 最大宽度扩大以容纳大地图 */
+    max-width: 720px;
+    /* 全宽 */
+    width: 100%;
+    /* 置于星空上层 */
+    position: relative;
+    /* 层级 */
+    z-index: 1;
+}
+
+/* 霓虹发光标题 */
+.neon-title {
+    /* 标题字号 */
+    font-size: 2.2rem;
+    /* 下边距 */
+    margin-bottom: 20px;
+    /* 亮绿色 */
+    color: #66ff66;
+    /* 霓虹发光文字阴影 */
+    text-shadow:
+        0 0 7px #66ff66,
+        0 0 20px #4caf50,
+        0 0 40px rgba(76, 175, 80, 0.5);
+    /* 标题呼吸动画 */
+    animation: title-pulse 2s ease-in-out infinite alternate;
+}
+
+/* 标题呼吸动画 */
+@keyframes title-pulse {
+    /* 弱光状态 */
+    from { text-shadow: 0 0 7px #66ff66, 0 0 20px #4caf50, 0 0 40px rgba(76,175,80,0.3); }
+    /* 强光状态 */
+    to { text-shadow: 0 0 10px #66ff66, 0 0 30px #4caf50, 0 0 60px rgba(76,175,80,0.6); }
+}
+
+/* 信息面板 - 毛玻璃效果 */
+.info-panel {
+    /* 下边距 */
+    margin-bottom: 15px;
+    /* 半透明深色背景 */
+    background: rgba(22, 33, 62, 0.85);
+    /* 毛玻璃模糊 */
+    backdrop-filter: blur(8px);
+    /* 圆角 */
+    border-radius: 12px;
+    /* 内边距 */
+    padding: 15px;
+    /* 霓虹边框 */
+    border: 1px solid rgba(76, 175, 80, 0.6);
+    /* 外发光 */
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.15);
+}
+
+/* 分数显示板 */
+.score-board {
+    /* 弹性布局 */
+    display: flex;
+    /* 均匀分布 */
+    justify-content: space-around;
+    /* 允许换行 */
+    flex-wrap: wrap;
+    /* 间距 */
+    gap: 8px;
+    /* 下边距 */
+    margin-bottom: 12px;
+    /* 字号 */
+    font-size: 1rem;
+}
+
+/* 分数数字强调 */
+.score-board strong {
+    /* 亮绿色 */
+    color: #66ff66;
+    /* 字号 */
+    font-size: 1.2rem;
+}
+
+/* 加速状态高亮 */
+#speed-status.boosting {
+    /* 黄色 */
+    color: #ffeb3b;
+    /* 闪烁动画 */
+    animation: boost-glow 0.6s ease-in-out infinite alternate;
+}
+
+/* 连击激活高亮 */
+#combo-status.combo-active {
+    /* 橙色 */
+    color: #ff9800;
+    /* 发光 */
+    text-shadow: 0 0 8px rgba(255, 152, 0, 0.8);
+    /* 缩放脉动 */
+    animation: combo-pulse 0.5s ease-in-out infinite alternate;
+}
+
+/* 连击脉动动画 */
+@keyframes combo-pulse {
+    /* 小 */
+    from { transform: scale(1); }
+    /* 大 */
+    to { transform: scale(1.15); }
+}
+
+/* 增益激活高亮 */
+#buff-status.buff-active {
+    /* 青色 */
+    color: #00e5ff;
+    /* 发光 */
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+}
+
+/* 加速光晕动画 */
+@keyframes boost-glow {
+    /* 弱 */
+    from { text-shadow: 0 0 4px rgba(255, 235, 59, 0.4); }
+    /* 强 */
+    to { text-shadow: 0 0 12px rgba(255, 235, 59, 0.9); }
+}
+
+/* 玩家设置区 */
+.player-setup {
+    /* 弹性布局 */
+    display: flex;
+    /* 垂直居中 */
+    align-items: center;
+    /* 水平居中 */
+    justify-content: center;
+    /* 间距 */
+    gap: 10px;
+    /* 换行 */
+    flex-wrap: wrap;
+}
+
+/* 玩家名称输入框 */
+#player-name {
+    /* 内边距 */
+    padding: 8px 12px;
+    /* 圆角 */
+    border-radius: 6px;
+    /* 边框 */
+    border: 1px solid #4caf50;
+    /* 背景 */
+    background-color: rgba(15, 52, 96, 0.8);
+    /* 文字色 */
+    color: #a8e6a3;
+    /* 字号 */
+    font-size: 1rem;
+    /* 宽度 */
+    width: 140px;
+    /* 无轮廓 */
+    outline: none;
+}
+
+/* 输入框焦点 */
+#player-name:focus {
+    /* 亮边框 */
+    border-color: #66ff66;
+    /* 发光 */
+    box-shadow: 0 0 12px rgba(76, 175, 80, 0.5);
+}
+
+/* 按钮通用样式 */
+.btn {
+    /* 内边距 */
+    padding: 10px 24px;
+    /* 字号 */
+    font-size: 1rem;
+    /* 文字色 */
+    color: #0a0a1a;
+    /* 渐变背景 */
+    background: linear-gradient(135deg, #4caf50, #66ff66);
+    /* 无边框 */
+    border: none;
+    /* 圆角 */
+    border-radius: 6px;
+    /* 手型光标 */
+    cursor: pointer;
+    /* 加粗 */
+    font-weight: bold;
+    /* 过渡 */
+    transition: all 0.3s;
+    /* 外发光 */
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+}
+
+/* 按钮悬停 */
+.btn:hover {
+    /* 更亮渐变 */
+    background: linear-gradient(135deg, #66ff66, #a5ffaa);
+    /* 放大 */
+    transform: scale(1.05);
+    /* 更强发光 */
+    box-shadow: 0 0 25px rgba(102, 255, 102, 0.6);
+}
+
+/* 按钮按下 */
+.btn:active {
+    /* 缩小 */
+    transform: scale(0.98);
+}
+
+/* 画布外发光包装 */
+.canvas-wrapper {
+    /* 行内块 */
+    display: inline-block;
+    /* 相对定位 */
+    position: relative;
+    /* 下边距 */
+    margin-bottom: 15px;
+    /* 圆角 */
+    border-radius: 8px;
+    /* 外发光动画 */
+    animation: canvas-glow 3s ease-in-out infinite alternate;
+}
+
+/* 画布外发光动画 */
+@keyframes canvas-glow {
+    /* 弱光 */
+    from { box-shadow: 0 0 15px rgba(76,175,80,0.3), 0 0 30px rgba(0,229,255,0.1); }
+    /* 强光 */
+    to { box-shadow: 0 0 25px rgba(76,175,80,0.6), 0 0 50px rgba(0,229,255,0.2); }
+}
+
+/* 游戏画布 */
+#game-canvas {
+    /* 霓虹边框 */
+    border: 2px solid rgba(76, 175, 80, 0.8);
+    /* 圆角 */
+    border-radius: 6px;
+    /* 深色底 */
+    background-color: #050510;
+    /* 块级显示 */
+    display: block;
+    /* 最大宽度自适应 */
+    max-width: 100%;
+    /* 高度自动 */
+    height: auto;
+}
+
+/* 食物图鉴面板 */
+.food-legend {
+    /* 下边距 */
+    margin-bottom: 15px;
+    /* 半透明背景 */
+    background: rgba(22, 33, 62, 0.7);
+    /* 毛玻璃 */
+    backdrop-filter: blur(6px);
+    /* 圆角 */
+    border-radius: 10px;
+    /* 内边距 */
+    padding: 12px 16px;
+    /* 边框 */
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+/* 图鉴标题 */
+.food-legend h3 {
+    /* 字号 */
+    font-size: 0.95rem;
+    /* 颜色 */
+    color: #66ff66;
+    /* 下边距 */
+    margin-bottom: 8px;
+}
+
+/* 图例网格 */
+.legend-grid {
+    /* 网格布局，三列 */
+    display: grid;
+    /* 三列等宽 */
+    grid-template-columns: repeat(3, 1fr);
+    /* 间距 */
+    gap: 6px;
+    /* 字号 */
+    font-size: 0.8rem;
+    /* 颜色 */
+    color: #8bc78f;
+}
+
+/* 单个图例项 */
+.legend-item {
+    /* 弹性布局 */
+    display: flex;
+    /* 垂直居中 */
+    align-items: center;
+    /* 间距 */
+    gap: 6px;
+}
+
+/* 图例色点通用 */
+.dot {
+    /* 固定宽高 */
+    width: 10px;
+    height: 10px;
+    /* 圆形 */
+    border-radius: 50%;
+    /* 不缩小 */
+    flex-shrink: 0;
+    /* 发光 */
+    box-shadow: 0 0 6px currentColor;
+}
+
+/* 能量果色点 */
+.dot.normal { background: #ff3366; color: #ff3366; }
+/* 黄金果色点 */
+.dot.golden { background: #ffd700; color: #ffd700; }
+/* 钻石色点 */
+.dot.diamond { background: #00e5ff; color: #00e5ff; }
+/* 蘑菇色点 */
+.dot.mushroom { background: #ea80fc; color: #ea80fc; }
+/* 闪电果色点 */
+.dot.lightning { background: #ffea00; color: #ffea00; }
+/* 彩虹果色点 */
+.dot.rainbow { background: linear-gradient(135deg, #ff6ec7, #00e5ff, #ffea00); color: #ff6ec7; }
+
+/* 操作提示 */
+.controls-hint {
+    /* 颜色 */
+    color: #6b9e68;
+    /* 字号 */
+    font-size: 0.85rem;
+    /* 行高 */
+    line-height: 1.6;
+}
+
+/* 模态弹窗遮罩 */
+.modal {
+    /* 固定全屏 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 半透明黑 */
+    background-color: rgba(0, 0, 0, 0.75);
+    /* 居中 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 最高层级 */
+    z-index: 1000;
+    /* 毛玻璃 */
+    backdrop-filter: blur(4px);
+}
+
+/* 隐藏弹窗 */
+.modal.hidden {
+    /* 不显示 */
+    display: none;
+}
+
+/* 弹窗内容 */
+.modal-content {
+    /* 背景 */
+    background: rgba(22, 33, 62, 0.95);
+    /* 内边距 */
+    padding: 30px 40px;
+    /* 圆角 */
+    border-radius: 14px;
+    /* 霓虹边框 */
+    border: 2px solid #4caf50;
+    /* 居中 */
+    text-align: center;
+    /* 强发光 */
+    box-shadow: 0 0 40px rgba(76, 175, 80, 0.4), 0 0 80px rgba(0, 229, 255, 0.15);
+    /* 入场动画 */
+    animation: modal-in 0.4s ease-out;
+}
+
+/* 弹窗入场动画 */
+@keyframes modal-in {
+    /* 起始：缩小透明 */
+    from { transform: scale(0.8); opacity: 0; }
+    /* 结束：正常 */
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* 弹窗标题 */
+.modal-content h2 {
+    /* 颜色 */
+    color: #66ff66;
+    /* 下边距 */
+    margin-bottom: 15px;
+    /* 字号 */
+    font-size: 1.5rem;
+    /* 发光 */
+    text-shadow: 0 0 15px rgba(102, 255, 102, 0.6);
+}
+
+/* 弹窗段落 */
+.modal-content p {
+    /* 下边距 */
+    margin-bottom: 10px;
+    /* 字号 */
+    font-size: 1.1rem;
+}
+
+/* 弹窗按钮 */
+.modal-content .btn {
+    /* 上边距 */
+    margin-top: 15px;
+}
+
+/* 响应式：中等屏幕 */
+@media (max-width: 680px) {
+    /* 图例改两列 */
+    .legend-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 响应式：小屏幕 */
+@media (max-width: 480px) {
+    /* 标题缩小 */
+    .neon-title { font-size: 1.5rem; }
+    /* 分数板纵向 */
+    .score-board { flex-direction: column; gap: 6px; }
+    /* 玩家设置纵向 */
+    .player-setup { flex-direction: column; }
+    /* 输入框全宽 */
+    #player-name { width: 100%; }
+    /* 图例单列 */
+    .legend-grid { grid-template-columns: 1fr; }
+    /* 弹窗内边距缩小 */
+    .modal-content { padding: 20px 25px; margin: 0 15px; }
+}

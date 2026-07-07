@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- 声明文档类型为 HTML5 -->
+<html lang="zh-CN">
+<!-- 设置页面语言为简体中文 -->
+<head>
+    <!-- 文档头部 -->
+    <meta charset="UTF-8">
+    <!-- UTF-8 编码支持中文 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 响应式视口 -->
+    <title>贪吃蛇小游戏 - 霓虹版</title>
+    <!-- 页面标题 -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入样式文件 -->
+</head>
+<body>
+    <!-- 动态星空背景层 -->
+    <div class="stars"></div>
+    <!-- 页面主体 -->
+    <div class="container">
+        <!-- 主容器 -->
+        <h1 class="neon-title">贪吃蛇小游戏</h1>
+        <!-- 霓虹发光标题 -->
+        <div class="info-panel">
+            <!-- 信息面板 -->
+            <div class="score-board">
+                <!-- 分数与状态显示区 -->
+                <span>当前分数：<strong id="current-score">0</strong></span>
+                <!-- 当前得分 -->
+                <span>最高分：<strong id="high-score">0</strong></span>
+                <!-- 历史最高分 -->
+                <span>速度：<strong id="speed-status">常速</strong></span>
+                <!-- 速度状态 -->
+                <span>连击：<strong id="combo-status">—</strong></span>
+                <!-- 连击倍率 -->
+                <span>增益：<strong id="buff-status">—</strong></span>
+                <!-- 当前增益效果 -->
+            </div>
+            <div class="player-setup">
+                <!-- 玩家设置区 -->
+                <label for="player-name">玩家名称：</label>
+                <!-- 名称标签 -->
+                <input type="text" id="player-name" value="玩家" placeholder="请输入玩家名称">
+                <!-- 名称输入框 -->
+                <button id="start-btn" class="btn">开始游戏</button>
+                <!-- 开始按钮 -->
+            </div>
+        </div>
+        <!-- 画布外发光包装层 -->
+        <div class="canvas-wrapper">
+            <canvas id="game-canvas" width="640" height="640"></canvas>
+            <!-- 游戏画布 640×640 像素 -->
+        </div>
+        <!-- 食物图例说明 -->
+        <div class="food-legend">
+            <!-- 图例标题 -->
+            <h3>食物图鉴</h3>
+            <!-- 图例网格 -->
+            <div class="legend-grid">
+                <!-- 能量果说明 -->
+                <div class="legend-item"><span class="dot normal"></span>能量果 +10</div>
+                <!-- 黄金果说明 -->
+                <div class="legend-item"><span class="dot golden"></span>黄金果 +30 长大</div>
+                <!-- 钻石说明 -->
+                <div class="legend-item"><span class="dot diamond"></span>钻石 +50 无敌穿墙</div>
+                <!-- 蘑菇说明 -->
+                <div class="legend-item"><span class="dot mushroom"></span>蘑菇 +25 缩短蛇身</div>
+                <!-- 闪电果说明 -->
+                <div class="legend-item"><span class="dot lightning"></span>闪电果 +15 加速</div>
+                <!-- 彩虹果说明 -->
+                <div class="legend-item"><span class="dot rainbow"></span>彩虹果 +20 随机惊喜</div>
+            </div>
+        </div>
+        <div class="controls-hint">
+            <!-- 操作提示 -->
+            <p>方向键 ↑ ↓ ← → 控制移动 ｜ 双击方向键加速 3 秒</p>
+            <!-- 基础操作 -->
+            <p>连续吃食物触发连击加分 ｜ 特殊食物 12 秒后消失</p>
+            <!-- 进阶玩法 -->
+        </div>
+    </div>
+
+    <!-- 游戏结束弹窗 -->
+    <div id="game-over-modal" class="modal hidden">
+        <!-- 遮罩层 -->
+        <div class="modal-content">
+            <!-- 弹窗内容 -->
+            <h2>游戏结束！</h2>
+            <!-- 标题 -->
+            <p id="final-score-text">得分：0</p>
+            <!-- 最终得分 -->
+            <p id="rank-text"></p>
+            <!-- 排名信息 -->
+            <button id="restart-btn" class="btn">重新开始</button>
+            <!-- 重新开始按钮 -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- 游戏逻辑脚本 -->
+</body>
+</html>
